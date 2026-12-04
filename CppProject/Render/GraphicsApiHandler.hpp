@@ -19,9 +19,7 @@
 #else
 #include <windows.h>
 #include <d3d11.h>
-#if DEBUG_MODE
-#include <d3dcompiler.h>
-#endif
+#include <d3dcompiler.h> // needed in release too: shader pack code is compiled at runtime
 #undef max
 #undef min
 

@@ -23,7 +23,7 @@ function shaderpack_set_uniforms(pass)
 	mvinv = matrix_inverse(mv)
 	
 	// OpenGL perspective. Y is negated because the pack's texcoord has V pointing down like all Mine-imator surfaces.
-	b = 1 / tan(degtorad(fov) / 2)
+	b = cos(degtorad(fov) / 2) / sin(degtorad(fov) / 2)
 	a = b / aspect
 	c = -(far + near) / (far - near)
 	d = -2 * far * near / (far - near)

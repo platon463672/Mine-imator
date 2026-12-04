@@ -81,6 +81,25 @@ namespace CppProject
 		Load();
 	}
 
+
+	Shader::Shader(QString name, QString vsCode, QString fsCode) : Asset(ID_Shader)
+	{
+		allShaders.append(this);
+		this->name = name;
+		this->isDynamic = true;
+		this->vertexFormat = PRIMITIVE;
+		this->useBatching = false;
+
+		LoadCode(vsCode, fsCode, false);
+
+		// Store texture uniforms
+		if (numSamplers > 0)
+		{
+			uvRectUniform = uniforms[uniformNameMap["_uUvRect"]];
+			texRepeatUniform = uniforms[uniformNameMap["_uTexRepeat"]];
+		}
+	}
+
 	void Shader::Init()
 	{
 	#if API_OPENGL
@@ -966,6 +985,9 @@ namespace CppProject
 	#ifdef ASSETS_DIR
 		for (Shader* shader : allShaders)
 		{
+			if (shader->isDynamic)
+				continue;
+
 			for (const QString& filename : { shader->vsName, shader->fsName })
 			{
 				QFileInfo fileInfo(filename);

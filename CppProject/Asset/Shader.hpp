@@ -33,6 +33,9 @@ namespace CppProject
 		Shader(QString name, IntType subAssetId);
 		Shader(QString name, VertexFormat format, BoolType useBatching = false);
 
+		// Creates a shader at runtime from GLSL ES 1.0 style source code (used by shader packs).
+		Shader(QString name, QString vsCode, QString fsCode);
+
 		// Loads the vertex & fragment shader from filesystem or memory.
 		void Load(BoolType useCache = true);
 		void LoadCode(QString vsCode, QString fsCode, BoolType useCache);
@@ -124,6 +127,8 @@ namespace CppProject
 
 		VertexFormat vertexFormat = UNKNOWN;
 		QString name, vsName, fsName;
+		BoolType isDynamic = false; // Created from code in memory, never reloaded from disk
+		QString lastError; // Compile/link log of the last LoadCode for dynamic shaders
 		QHash<QString, QDateTime> lastUpdate;
 		IntType attributeLocation[6], numOutputs = 0;
 

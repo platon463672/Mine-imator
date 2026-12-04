@@ -411,3 +411,61 @@ function clip_is_active() {
 function update_frustum()
 {
 }
+
+/// CppSeparate IntType shader_create_from_code(StringType, StringType, StringType)
+/// Creates a shader from GLSL ES 1.0 style source code at runtime, returns its id or -1. (C++ only)
+function shader_create_from_code(name, vscode, fscode)
+{
+	return -1
+}
+
+/// CppSeparate void shader_free_dynamic(IntType)
+function shader_free_dynamic(shader)
+{
+}
+
+/// CppSeparate BoolType shaderpack_program_exists(StringType, StringType)
+/// Returns whether program.fsh exists in the shader pack's shaders folder. (C++ only)
+function shaderpack_program_exists(dir, program)
+{
+	return false
+}
+
+/// CppSeparate IntType shaderpack_load_program(StringType, StringType)
+/// Translates an OptiFine/Iris program (program.vsh/.fsh) and compiles it, returns the shader id or -1. (C++ only)
+function shaderpack_load_program(dir, program)
+{
+	return -1
+}
+
+/// CppSeparate StringType shaderpack_get_draw_buffers(IntType)
+/// Returns the colortex buffers a loaded program writes, as digits, e.g. "04". (C++ only)
+function shaderpack_get_draw_buffers(shader)
+{
+	return "0"
+}
+
+/// CppSeparate StringType shaderpack_get_error()
+function shaderpack_get_error()
+{
+	return ""
+}
+
+/// CppSeparate void shaderpack_forget_program(IntType)
+function shaderpack_forget_program(shader)
+{
+}
+
+/// CppSeparate StringType shaderpack_find_shaders_dir(StringType)
+/// Finds the "shaders" folder inside a shader pack folder, returns "" if none. (C++ only)
+function shaderpack_find_shaders_dir(path)
+{
+	return ""
+}
+
+/// CppSeparate StringType shaderpack_read_text(StringType, StringType)
+/// Reads a text file relative to the shaders folder, "" if missing. (C++ only)
+function shaderpack_read_text(dir, file)
+{
+	return ""
+}

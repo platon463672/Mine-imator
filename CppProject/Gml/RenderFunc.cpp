@@ -294,6 +294,33 @@ namespace CppProject
 		return -1;
 	}
 
+	// Shader pack support: create a shader from source code at runtime, returns its id or -1 on failure.
+	IntType shader_create_from_code(StringType name, StringType vsCode, StringType fsCode)
+	{
+		Shader* shader = new Shader(name, vsCode, fsCode);
+		if (!shader->IsLoaded())
+		{
+			WARNING("Shader pack: could not compile " + name);
+			delete shader;
+			return -1;
+		}
+		return shader->id;
+	}
+
+	void shader_free_dynamic(IntType id)
+	{
+		if (Shader* shader = FindShader(id))
+		{
+			if (!shader->isDynamic)
+				return;
+			GFX->SubmitBatch();
+			if (GFX->shader == shader)
+				shader_reset();
+			Shader::allShaders.removeAll(shader);
+			delete shader;
+		}
+	}
+
 	BoolType shader_is_compiled(IntType id)
 	{
 		if (Shader* shader = FindShader(id))

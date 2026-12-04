@@ -39,6 +39,7 @@ function app_startup()
 	settings_startup()
 	project_startup()
 	render_startup()
+	shaderpack_startup()
 	camera_startup()
 	
 	if (!minecraft_assets_startup())

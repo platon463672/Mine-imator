@@ -54,7 +54,11 @@ function render_high()
 		if (render_reflections)
 			render_high_reflections(finalsurf)
 		
-		finalsurf = render_high_tonemap(finalsurf)
+		// Shader pack replaces Mine-imator's tonemapping (packs tonemap in their final program)
+		if (shaderpack_active)
+			finalsurf = shaderpack_render(finalsurf)
+		else
+			finalsurf = render_high_tonemap(finalsurf)
 		
 		// Minecraft fog
 		if (background_fog_show)

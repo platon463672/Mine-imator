@@ -19,6 +19,24 @@ function tab_properties_render()
 	
 	dy += 8
 	
+	// Shader pack (Minecraft/OptiFine/Iris deferred, composite and final programs)
+	tab_control_button_label()
+	
+	if (shaderpack_active)
+	{
+		if (draw_button_label("rendershaderpackunload", dx, dy, dw, null, e_button.SECONDARY))
+			shaderpack_free()
+	}
+	else if (draw_button_label("rendershaderpackload", dx, dy, dw, null, e_button.SECONDARY))
+	{
+		var fn = file_dialog_open("Shader pack (*.zip)|*.zip", "", "", text_get("rendershaderpackload"));
+		
+		if (fn != "" && !shaderpack_load(fn))
+			show_message(text_get("rendershaderpackloadfail") + ":\n" + shaderpack_error)
+	}
+	
+	tab_next()
+	
 	// Render distance
 	tab_control_dragger()
 	draw_dragger("renderdistance", dx, dy, dragger_width, project_render_distance, 1, 1000, 100000, 30000, 1, tab.render.tbx_render_distance, action_project_render_distance, null, true, false, "renderdistancetip")

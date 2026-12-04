@@ -2449,6 +2449,9 @@
 	},
 	"render": "RENDER SETTINGS",
 	"render/": {
+		"shaderpackload": "Load shader pack (.zip)...",
+		"shaderpackunload": "Unload shader pack",
+		"shaderpackloadfail": "Could not load shader pack",
 		"samples": "Samples",
 		"distance": "Render distance",
 		"distancetip": "The distance where rendered objects are cut off. Also determines the maximum fog distance.",

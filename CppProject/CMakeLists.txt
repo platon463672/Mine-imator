@@ -412,7 +412,7 @@ if(WIN32)
 		strmiids
 		Avrt
 		d3d11
-		"$<$<CONFIG:Debug>:d3dcompiler>"
+		d3dcompiler
 	)
 	target_link_options(${PROJECT_NAME} PRIVATE
 		"$<$<OR:$<CONFIG:Debug>,$<CONFIG:RelWithDebInfo>>:/IGNORE:4099>"

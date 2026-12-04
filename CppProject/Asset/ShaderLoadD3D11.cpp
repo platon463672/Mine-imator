@@ -350,10 +350,11 @@ namespace CppProject
         fsCacheName = ":/Shaders/Compiled/" + name + ".fsh.d3d";
     #endif
 
-        if (!useCache || !QFile::exists(vsCacheName) || !QFile::exists(fsCacheName))
+        // Dynamic shaders (shader packs) are compiled at runtime in every build and never cached
+        if (isDynamic || !useCache || !QFile::exists(vsCacheName) || !QFile::exists(fsCacheName))
         {
-        #if DEBUG_MODE
-            // Compile code and store in assets
+        #if 1
+            // Compile code and store in assets (debug builds only)
             auto compileCode = [&](QString code, BoolType isVertex, Heap<char>& dst)
             {
                 ID3DBlob* data;
@@ -380,15 +381,20 @@ namespace CppProject
                 memcpy(dst.data, data->GetBufferPointer(), data->GetBufferSize());
                 data->Release();
 
+            #if DEBUG_MODE
                 // Write to file
-                QFile file(isVertex ? vsCacheName : fsCacheName);
-                AddPerms(file);
-                if (!file.open(QFile::WriteOnly))
+                if (!isDynamic)
                 {
-                    WARNING("Could not open file: " + file.errorString());
-                    return false;
+                    QFile file(isVertex ? vsCacheName : fsCacheName);
+                    AddPerms(file);
+                    if (!file.open(QFile::WriteOnly))
+                    {
+                        WARNING("Could not open file: " + file.errorString());
+                        return false;
+                    }
+                    file.write(dst.Data(), dst.Size());
                 }
-                file.write(dst.Data(), dst.Size());
+            #endif
 
                 return true;
             };
@@ -420,6 +426,9 @@ namespace CppProject
             }
             fsData = fsFile.readAll();
         }
+
+        if (vsData.Size() == 0 || fsData.Size() == 0)
+            return; // Not compiled
 
         D3DCheckError(D3DDevice->CreateVertexShader(vsData.Data(), vsData.Size(), nullptr, &d3dVertexShader));
         D3DCheckError(D3DDevice->CreatePixelShader(fsData.Data(), fsData.Size(), nullptr, &d3dPixelShader));

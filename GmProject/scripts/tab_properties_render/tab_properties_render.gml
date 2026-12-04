@@ -14,11 +14,6 @@ function tab_properties_render()
 	draw_button_menu("projectrendersettings", e_menu.LIST, dx, dy, dw, 24, project_render_settings, text, action_project_render_settings)
 	tab_next()
 	
-	if (project_render_settings != "")
-		return 0
-	
-	dy += 8
-	
 	// Shader pack (Minecraft/OptiFine/Iris deferred, composite and final programs)
 	tab_control_button_label()
 	
@@ -36,6 +31,11 @@ function tab_properties_render()
 	}
 	
 	tab_next()
+	
+	if (project_render_settings != "")
+		return 0
+	
+	dy += 8
 	
 	// Render distance
 	tab_control_dragger()

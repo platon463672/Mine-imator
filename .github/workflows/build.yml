@@ -1,0 +1,37 @@
+name: Build Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ master, main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 360
+    env:
+      DEV_DIR: C:\Dev
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache third-party libraries
+        uses: actions/cache@v4
+        with:
+          path: C:\Dev
+          key: devdir-${{ runner.os }}-${{ hashFiles('Setup.ps1') }}
+
+      - name: Build libraries and Qt
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path $env:DEV_DIR | Out-Null
+          ./Setup.ps1
+
+      - name: Release build
+        shell: pwsh
+        run: ./Setup.ps1 Release
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mine-imator-shaders-windows
+          path: install
